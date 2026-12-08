@@ -25,6 +25,7 @@ Digital-Buildings/
 ├── notebooks/
 │   └── fault_detection.ipynb              # Thermal comfort & fault detection analysis
 ├── .gitignore
+├── LICENSE
 ├── README.md
 └── requirements.txt
 ```
@@ -58,3 +59,7 @@ Digital-Buildings/
 Example — Thermal Discomfort in the Living Room:
 
 ![Thermal Discomfort — Living Room](figures/thermal_discomfort_living_room.png)
+
+## License
+
+The code and analysis in this repository are licensed under the [MIT License](LICENSE). The dataset (`data/`) and reference articles (`docs/references/`) remain subject to the copyrights and terms of their respective original authors and publishers.
