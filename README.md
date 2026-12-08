@@ -1,10 +1,60 @@
-One advantage of digital buildings is that operational data is flowing and being recorded. This data is valuable for many purposes. One of them is fault detection on building energy systems.
+# Digital Buildings — Heating System Fault Detection
 
-You are provided with a time series of heating-related data from a single-family house in Denmark: Heat meter data for the house as a whole, the indoor air temperature in different rooms, and the set point and motor position of the thermostat in some rooms (active rooms). 
+Rule-based thermal comfort analysis and fault detection on heating operational time-series data from a single-family house in Denmark.
 
-The active rooms were controlled with an MPC that varied the set point of the radiator to obtain demand response. But the controller was not stable all the time, which led to some issues with thermal discomfort.
-Your task is to:
+## Background
 
-1. Write a rule that identifies situations with expected thermal comfort issues
-2. Propose rules that make use of the data series to avoid these issues in the future. Make sure the rules "catch" all possible types and reasons for comfort violations
-Report your findings by showing relevant time series plots and a description of proposed fault detection principles.
+Operational data from digital buildings—including whole-house heat meter readings, room-level indoor air temperatures, thermostat set points, and radiator valve motor positions—can be used to detect faults in building energy systems. In this dataset, active rooms (**kitchen**, **dining room**, and **living room**) were controlled by a Model Predictive Controller (MPC) that varied radiator set points for demand response. Periodic controller instability caused thermal discomfort events.
+
+This project:
+1. Defines a rule to identify periods of expected thermal discomfort.
+2. Implements four fault detection rules to diagnose underlying causes of comfort violations.
+3. Visualizes each detected condition across all active rooms and documents the findings in a technical report.
+
+## Repository Structure
+
+```text
+Digital-Buildings/
+├── data/
+│   └── data_synchronized.csv              # Synchronized heating & room sensor time series
+├── docs/
+│   ├── references/                        # Background research articles (PDF)
+│   └── report/
+│       └── digital-buildings-facility-management.pdf
+├── figures/                               # Time-series plots per room and fault type
+├── notebooks/
+│   └── fault_detection.ipynb              # Thermal comfort & fault detection analysis
+├── .gitignore
+├── README.md
+└── requirements.txt
+```
+
+## Getting Started
+
+1. **Install dependencies** (Python 3.9+ recommended):
+   ```bash
+   pip install -r requirements.txt
+   ```
+2. **Launch Jupyter and open the notebook**:
+   ```bash
+   jupyter notebook notebooks/fault_detection.ipynb
+   ```
+
+## Detection Rules
+
+| Rule | Condition |
+| :--- | :--- |
+| **Thermal Discomfort** | Room temperature deviates from the set point by more than `±1.5°C` |
+| **Valve Ineffectiveness** | Radiator valve is open `> 90%` while room temperature remains `> 1.5°C` below set point |
+| **Controller Instability** | Thermostat set point changes more than `3` times within a `60`-minute rolling window |
+| **Sensor Fault** | Temperature jumps by `> 5°C` between readings or flatlines for more than `60` minutes |
+| **Overheating** | Room temperature exceeds set point by `> 1.5°C` while the valve is `< 10%` open |
+
+## Results & Documentation
+
+- **Full Report:** [docs/report/digital-buildings-facility-management.pdf](docs/report/digital-buildings-facility-management.pdf)
+- **Generated Plots:** See [`figures/`](figures/) for all 15 time-series plots covering the kitchen, dining room, and living room across each detection rule.
+
+Example — Thermal Discomfort in the Living Room:
+
+![Thermal Discomfort — Living Room](figures/thermal_discomfort_living_room.png)

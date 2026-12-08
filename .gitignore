@@ -1,8 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# IDE / Editors
+.vscode/
+.idea/
+*.code-workspace
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local drafts and reference cheatsheets
 /conda_cheatsheet.pdf
+/pandas_cheatsheet.pdf
 /Digital Buildings- Facility Management (appendix).pdf
 /Digital Buildings- Facility Management (Grammarly report).pdf
 /Digital Buildings- Facility Management (report).pdf
 /Digital Buildings- Facility Management.zip
-/Digital Buildings- Fault Detection.code-workspace
 /fault_detection.py
-/pandas_cheatsheet.pdf
