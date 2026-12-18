@@ -91,6 +91,36 @@ Example — Thermal Discomfort in the Living Room:
 
 ![Thermal Discomfort — Living Room](figures/thermal_discomfort_living_room.png)
 
+<details>
+<summary>View all 15 generated plots (by rule and room)</summary>
+
+#### Thermal Discomfort
+- **Kitchen:** ![Thermal Discomfort — Kitchen](figures/thermal_discomfort_kitchen.png)
+- **Dining Room:** ![Thermal Discomfort — Dining Room](figures/thermal_discomfort_dining_room.png)
+- **Living Room:** ![Thermal Discomfort — Living Room](figures/thermal_discomfort_living_room.png)
+
+#### Valve Ineffectiveness
+- **Kitchen:** ![Valve Ineffectiveness — Kitchen](figures/valve_ineffectiveness_kitchen.png)
+- **Dining Room:** ![Valve Ineffectiveness — Dining Room](figures/valve_ineffectiveness_dining_room.png)
+- **Living Room:** ![Valve Ineffectiveness — Living Room](figures/valve_ineffectiveness_living_room.png)
+
+#### Controller Instability
+- **Kitchen:** ![Controller Instability — Kitchen](figures/controller_instability_kitchen.png)
+- **Dining Room:** ![Controller Instability — Dining Room](figures/controller_instability_dining_room.png)
+- **Living Room:** ![Controller Instability — Living Room](figures/controller_instability_living_room.png)
+
+#### Sensor Faults
+- **Kitchen:** ![Sensor Fault — Kitchen](figures/sensor_fault_kitchen.png)
+- **Dining Room:** ![Sensor Fault — Dining Room](figures/sensor_fault_dining_room.png)
+- **Living Room:** ![Sensor Fault — Living Room](figures/sensor_fault_living_room.png)
+
+#### Overheating
+- **Kitchen:** ![Overheating — Kitchen](figures/overheat_kitchen.png)
+- **Dining Room:** ![Overheating — Dining Room](figures/overheat_dining_room.png)
+- **Living Room:** ![Overheating — Living Room](figures/overheat_living_room.png)
+
+</details>
+
 ## License
 
 The code and analysis in this repository are licensed under the [MIT License](LICENSE). The dataset (`data/`) and reference articles (`docs/references/`) remain subject to the copyrights and terms of their respective original authors and publishers.
